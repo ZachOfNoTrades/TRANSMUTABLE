@@ -1,10 +1,17 @@
-# Transmutable — VS Code extension
+# Transmutable — A commit drafting tool
 
-Visual UI for Transmutable — a mutable commit-stack tool. Build a draft of
-git commits in `.transmutable/`, edit them freely (split, squash, reorder,
-reword, live-edit file content), then apply to a real git branch.
+## ABANDONMENT NOTICE
 
-## What you get
+⚠️ THIS PROJECT IS ABANDONED
+⚠️ THIS PROJECT CONTAINS UNREVIEWED AGENT CODE
+
+This project has been abandoned due to the complexity of managing a branch timeline. This was built as a tool to optimize reviewing and modifying commits while still being able to see the final product, but ended up slowing the process down compared to working commit-to-commit towards the goal.
+
+## Overview
+
+Transmutable is a mutable commit-stack tool, enabling an entire git branch to be fluidly modified to achieve succinct commits while also being able to view the end product.
+
+## Features
 
 - **Activity-bar view** with the full commit stack — every commit, every
   change in every commit, expanded and clickable.
@@ -12,7 +19,7 @@ reword, live-edit file content), then apply to a real git branch.
   editor tab, backed by a custom `transmutable:` URI. Full Monaco —
   syntax highlighting, IntelliSense, formatters, multi-cursor — and
   saving writes back into the draft commit's blob.
-- **Native diff viewer.** Right-click a change → *Open diff* and you get
+- **Native diff viewer.** Right-click a change → _Open diff_ and you get
   VS Code's side-by-side diff between the file's state before and after
   that commit.
 - **Tree menus** for split / squash / drop / reword / move up-down,
@@ -71,7 +78,7 @@ The extension registers two URI schemes:
   touched it. Writes hash new content into the blob store and update the
   named commit's change list.
 - `transmutable-before:/<commit-id>/<path>` — same logic, but using the
-  state *just before* the commit. Read-only. Used as the left side of
+  state _just before_ the commit. Read-only. Used as the left side of
   the diff viewer.
 
 ## Architecture
