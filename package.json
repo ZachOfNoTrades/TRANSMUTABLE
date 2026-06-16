@@ -1,0 +1,146 @@
+{
+  "name": "transmutable",
+  "displayName": "Transmutable",
+  "description": "Mutable commit stack — visual editor for the tm draft tool.",
+  "version": "0.1.0",
+  "publisher": "transmutable",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["SCM Providers"],
+  "main": "./out/extension.js",
+  "bin": {
+    "tm": "./out/cli.js"
+  },
+  "activationEvents": [
+    "workspaceContains:.transmutable/draft.json"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Transmutable",
+      "properties": {
+        "transmutable.autoPropagateLineEdits": {
+          "type": "boolean",
+          "default": true,
+          "description": "When you save a file in a draft commit, automatically propagate single-line edits to downstream commits that touch the same file. Pure additions or deletions are skipped (ambiguous); only 1:1 edited-line replacements are propagated, and only where the old line is unique in the downstream file. Skipped during F2 rename (which already handles cross-stack symbol rename precisely)."
+        },
+        "transmutable.openChangeAs": {
+          "type": "string",
+          "enum": ["diff", "editor"],
+          "enumDescriptions": [
+            "Open the side-by-side diff (before vs after the commit)",
+            "Open the file's post-commit content as a plain editor tab"
+          ],
+          "default": "diff",
+          "description": "How clicking a change in the commit-stack tree opens the file."
+        },
+        "transmutable.openAddedFileAs": {
+          "type": "string",
+          "enum": ["diff", "editor"],
+          "enumDescriptions": [
+            "Open the side-by-side diff (empty vs the file you're about to write)",
+            "Open the file as a plain editor tab"
+          ],
+          "default": "diff",
+          "description": "How a newly-added file is opened immediately after \"Add file to commit\"."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "transmutable",
+          "title": "Transmutable",
+          "icon": "$(git-commit)"
+        }
+      ]
+    },
+    "views": {
+      "transmutable": [
+        {
+          "id": "transmutable.stack",
+          "name": "Commit stack",
+          "icon": "$(git-commit)",
+          "contextualTitle": "Transmutable"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "transmutable.init",            "title": "Initialize draft",         "category": "Transmutable" },
+      { "command": "transmutable.loadBranch",      "title": "Load branch as draft",     "category": "Transmutable", "icon": "$(repo-pull)" },
+      { "command": "transmutable.refresh",         "title": "Refresh",                  "category": "Transmutable", "icon": "$(refresh)" },
+      { "command": "transmutable.collapseAll",     "title": "Collapse all commits",     "category": "Transmutable", "icon": "$(collapse-all)" },
+      { "command": "transmutable.expandAll",       "title": "Expand all commits",       "category": "Transmutable", "icon": "$(expand-all)" },
+      { "command": "transmutable.addCommit",       "title": "Add commit",               "category": "Transmutable", "icon": "$(add)" },
+      { "command": "transmutable.apply",           "title": "Apply draft",              "category": "Transmutable", "icon": "$(rocket)" },
+      { "command": "transmutable.setGoal",         "title": "Set goal",                 "category": "Transmutable" },
+      { "command": "transmutable.editStyle",       "title": "Edit style guide",         "category": "Transmutable", "icon": "$(law)" },
+      { "command": "transmutable.abandon",         "title": "Abandon draft",            "category": "Transmutable" },
+
+      { "command": "transmutable.commitPreview",   "title": "Preview state at this commit", "category": "Transmutable", "icon": "$(play)" },
+      { "command": "transmutable.previewClose",    "title": "Close preview",            "category": "Transmutable" },
+      { "command": "transmutable.commitReword",    "title": "Reword",                   "category": "Transmutable" },
+      { "command": "transmutable.commitDrop",      "title": "Drop commit",              "category": "Transmutable" },
+      { "command": "transmutable.commitSplit",     "title": "Split commit",             "category": "Transmutable" },
+      { "command": "transmutable.commitSquashUp",  "title": "Squash into commit above", "category": "Transmutable" },
+      { "command": "transmutable.commitMoveUp",    "title": "Move up",                  "category": "Transmutable", "icon": "$(arrow-up)" },
+      { "command": "transmutable.commitMoveDown",  "title": "Move down",                "category": "Transmutable", "icon": "$(arrow-down)" },
+      { "command": "transmutable.addFile",         "title": "Add file to commit",       "category": "Transmutable", "icon": "$(add)" },
+
+      { "command": "transmutable.openFile",        "title": "Open file",                "category": "Transmutable" },
+      { "command": "transmutable.openDiff",        "title": "Open diff",                "category": "Transmutable" },
+      { "command": "transmutable.removeChange",    "title": "Remove change from commit","category": "Transmutable" },
+      { "command": "transmutable.renameChange",    "title": "Rename file",              "category": "Transmutable" },
+      { "command": "transmutable.copyBlobPath",    "title": "Copy blob path",           "category": "Transmutable" },
+      { "command": "transmutable.copyCommitId",    "title": "Copy commit id",           "category": "Transmutable" },
+      { "command": "transmutable.copyPath",        "title": "Copy path",                "category": "Transmutable" },
+      { "command": "transmutable.copyRelativePath","title": "Copy relative path",       "category": "Transmutable" },
+      { "command": "transmutable.removeRename",    "title": "Remove rename from commit","category": "Transmutable" },
+      { "command": "transmutable.markDelete",      "title": "Mark file as deleted",     "category": "Transmutable" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "transmutable.addCommit",  "when": "view == transmutable.stack", "group": "navigation@1" },
+        { "command": "transmutable.loadBranch", "when": "view == transmutable.stack", "group": "navigation@2" },
+        { "command": "transmutable.editStyle",  "when": "view == transmutable.stack", "group": "navigation@3" },
+        { "command": "transmutable.expandAll",  "when": "view == transmutable.stack && transmutable.allCollapsed",  "group": "navigation@4" },
+        { "command": "transmutable.collapseAll","when": "view == transmutable.stack && !transmutable.allCollapsed", "group": "navigation@4" },
+        { "command": "transmutable.refresh",    "when": "view == transmutable.stack", "group": "navigation@5" },
+        { "command": "transmutable.apply",      "when": "view == transmutable.stack", "group": "navigation@6" }
+      ],
+      "view/item/context": [
+        { "command": "transmutable.commitPreview",  "when": "view == transmutable.stack && viewItem == commit", "group": "0_view@1" },
+        { "command": "transmutable.commitReword",   "when": "view == transmutable.stack && viewItem == commit", "group": "1_modify@1" },
+        { "command": "transmutable.commitSplit",    "when": "view == transmutable.stack && viewItem == commit", "group": "1_modify@2" },
+        { "command": "transmutable.addFile",        "when": "view == transmutable.stack && viewItem == commit", "group": "1_modify@3", "icon": "$(add)" },
+        { "command": "transmutable.commitMoveUp",   "when": "view == transmutable.stack && viewItem == commit", "group": "2_reorder@1", "icon": "$(arrow-up)" },
+        { "command": "transmutable.commitMoveDown", "when": "view == transmutable.stack && viewItem == commit", "group": "2_reorder@2", "icon": "$(arrow-down)" },
+        { "command": "transmutable.commitSquashUp", "when": "view == transmutable.stack && viewItem == commit", "group": "2_reorder@3" },
+        { "command": "transmutable.commitDrop",     "when": "view == transmutable.stack && viewItem == commit", "group": "9_destroy" },
+        { "command": "transmutable.copyCommitId",   "when": "view == transmutable.stack && viewItem == commit", "group": "8_copy@1" },
+
+        { "command": "transmutable.openDiff",       "when": "view == transmutable.stack && viewItem =~ /change-/", "group": "1_view@1" },
+        { "command": "transmutable.openFile",       "when": "view == transmutable.stack && viewItem =~ /change-/", "group": "1_view@2" },
+        { "command": "transmutable.renameChange",   "when": "view == transmutable.stack && (viewItem == change-write || viewItem == change-rename)", "group": "1_modify@1" },
+        { "command": "transmutable.copyBlobPath",   "when": "view == transmutable.stack && (viewItem == change-write || viewItem == change-rename)", "group": "8_copy@3" },
+        { "command": "transmutable.copyPath",        "when": "view == transmutable.stack && viewItem =~ /change-/", "group": "8_copy@1" },
+        { "command": "transmutable.copyRelativePath","when": "view == transmutable.stack && viewItem =~ /change-/", "group": "8_copy@2" },
+        { "command": "transmutable.markDelete",     "when": "view == transmutable.stack && viewItem == change-write", "group": "9_destroy@1" },
+        { "command": "transmutable.removeChange",   "when": "view == transmutable.stack && viewItem =~ /change-/ && viewItem != change-rename", "group": "9_destroy@2" },
+        { "command": "transmutable.removeRename",   "when": "view == transmutable.stack && viewItem == change-rename", "group": "9_destroy@2" },
+
+        { "command": "transmutable.commitMoveUp",   "when": "view == transmutable.stack && viewItem == commit", "group": "inline@1" },
+        { "command": "transmutable.commitMoveDown", "when": "view == transmutable.stack && viewItem == commit", "group": "inline@2" },
+        { "command": "transmutable.addFile",        "when": "view == transmutable.stack && viewItem == commit", "group": "inline@3" }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
